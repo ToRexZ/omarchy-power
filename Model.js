@@ -70,10 +70,11 @@ function batteryIcon(device, onBattery, states) {
   var chargingIcons = ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
   var defaultIcons = ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
   var index = Math.max(0, Math.min(9, Math.floor(d.percentage * 10)))
-  var threshold = chargeThresholdActive(d, onBattery, states)
 
-  if (threshold) return defaultIcons[index]
-  if (d.state === states.FullyCharged) return "󰂅"
+  // The bolt means "charger connected", not "current is flowing". Stock Omarchy
+  // drops it for the FullyCharged and charge-threshold holds, which on a Legion
+  // sitting at 98% is nearly always, making it look like AC was not detected.
+  // modeLabel() still reports Threshold / Fully charged in the popup.
   if (!onBattery) return chargingIcons[index]
   return defaultIcons[index]
 }

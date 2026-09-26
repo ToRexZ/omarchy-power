@@ -4,6 +4,7 @@
   "name": "My Power",
   "version": "1.0.0",
   "author": "Omarchy",
+  "license": "MIT",
   "description": "Battery, power profile, and system stats",
   "kinds": [
     "bar-widget"
